@@ -99,8 +99,9 @@ h4 {
   letter-spacing: -.02em
 }
 
+/* warna kedua di heading cuma dipakai sekali: "Cara mikir enggak." */
 .t2 {
-  color: var(--lav)
+  color: inherit
 }
 
 .lead {
@@ -108,10 +109,27 @@ h4 {
   color: var(--ink2)
 }
 
-/* label section = tulisan tangan di atas selotip miring */
+/* label section biasa: teks kecil, tanpa selotip */
 .head > .eyebrow,
-.bnet-intro .eyebrow,
+.ritme .top .eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--blue)
+}
+
+.pillars .head > .eyebrow,
 .ritme .top .eyebrow,
+#karya .head > .eyebrow,
+#organisasi .head > .eyebrow,
+#skills .head > .eyebrow,
+#decision .head > .eyebrow {
+  color: var(--accent)
+}
+
+/* selotip mint cuma di 3 momen: buka cerita, angka besar, penutup */
+.bnet-intro .eyebrow,
 .bignum .eyebrow,
 .closing .eyebrow {
   display: inline-block;
@@ -129,7 +147,6 @@ h4 {
   box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .45)
 }
 
-.head > .eyebrow b,
 .bnet-intro .eyebrow b {
   color: inherit !important
 }
@@ -1231,7 +1248,7 @@ h4 {
 }
 
 #karya .t2 {
-  color: #aeacff
+  color: inherit
 }
 
 .wcard {
@@ -1477,7 +1494,7 @@ h4 {
 }
 
 #skills .t2 {
-  color: #aeacff
+  color: inherit
 }
 
 #skills .lead {
@@ -1562,36 +1579,52 @@ h4 {
 
 .aitools {
   display: flex;
-  gap: clamp(18px, 3vw, 36px)
+  flex-direction: column;
+  gap: 22px;
+  min-width: min(100%, 340px)
 }
 
+/* tiap AI = satu baris: logo, nama, dipakai buat apa */
 .aitools .tool {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 14px
+  gap: 18px
 }
 
 .aitools .ico {
-  width: clamp(56px, 16vw, 88px);
-  height: clamp(56px, 16vw, 88px);
+  flex: none;
+  width: 44px;
+  height: 44px;
   border-radius: 0
 }
 
 .aitools .ico img {
-  inset: 6%;
-  width: 88%;
-  height: 88%
+  inset: 4%;
+  width: 92%;
+  height: 92%
+}
+
+.aitools .ait {
+  display: flex;
+  flex-direction: column;
+  gap: 2px
+}
+
+.aitools small {
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, .72)
 }
 
 .aitools em {
   font-style: normal;
   font-family: var(--label);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 18px;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--lav2)
+  color: #fff
 }
 
 /* ---------- closing (putih) ---------- */
