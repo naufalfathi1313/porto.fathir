@@ -18,7 +18,7 @@
     threshold: .18,
     rootMargin: '0px 0px -6% 0px'
   });
-  document.querySelectorAll('.rv,[data-count]').forEach(function(el) {
+  document.querySelectorAll('.rv,[data-count],[data-seen]').forEach(function(el) {
     io.observe(el);
   });
 
@@ -133,6 +133,7 @@
 
   function calDraw(p) {
     calStage.style.setProperty('--cp', p.toFixed(3));
+    if (p >= 1) calStage.classList.add('settled'); // kilau jadwal kampus baru main pas kalender udah rapi
     calEvs.forEach(function(e, i) {
       var m = calMeta[i];
       if (!m) return;
