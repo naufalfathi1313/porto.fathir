@@ -50,6 +50,8 @@
   --display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --hand: "Caveat", "Comic Sans MS", cursive;
   --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* label kecil di chrome: Uncut Sans biasa (mono cuma buat struk & URL bar) */
+  --label: "Uncut Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 
 html {
@@ -132,7 +134,7 @@ h4 {
   color: inherit !important
 }
 
-/* label kecil di kartu = mono huruf kapital renggang */
+/* label kecil di kartu = Uncut Sans tebal, huruf biasa, angka rata */
 .wcard .eyebrow,
 .mcard .eyebrow,
 .ecard .eyebrow,
@@ -143,11 +145,12 @@ h4 {
 .badge,
 .portrait .tag span,
 .fact.pub .l {
-  font-family: var(--mono) !important;
-  font-weight: 500 !important;
-  font-size: 12px !important;
-  letter-spacing: .12em !important;
-  text-transform: uppercase
+  font-family: var(--label) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: .01em !important;
+  text-transform: none;
+  font-variant-numeric: tabular-nums
 }
 
 /* ---------- nav: logo tumpuk + menu pil lavender + tombol pil putih ---------- */
@@ -279,11 +282,11 @@ h4 {
     border-radius: 999px;
     background: rgba(255, 255, 255, .92);
     color: var(--indigo);
-    font-family: var(--mono);
-    font-weight: 500;
-    font-size: 11px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
+    font-family: var(--label);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -428,11 +431,11 @@ h4 {
     border-radius: 999px;
     background: rgba(255, 255, 255, .92);
     color: var(--indigo);
-    font-family: var(--mono);
-    font-weight: 500;
-    font-size: 11px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
+    font-family: var(--label);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     box-shadow: 0 8px 20px -10px rgba(10, 8, 60, .5)
   }
 }
@@ -507,10 +510,11 @@ h4 {
   background: transparent;
   color: rgba(255, 255, 255, .86);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: uppercase
+  font-family: var(--label);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none
 }
 
 .scrollhint {
@@ -696,7 +700,7 @@ h4 {
 
 .think3 b::before,
 .step .k::before {
-  content: "STEP "
+  content: "Step "
 }
 
 .think3 b::after {
@@ -1125,9 +1129,9 @@ h4 {
 .bignum .n {
   font-size: clamp(120px, 30vw, 380px);
   letter-spacing: 0;
-  background: linear-gradient(180deg, #fff 55%, var(--lav2) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
   margin-top: 12px
 }
 
@@ -1496,39 +1500,36 @@ h4 {
   gap: 10px 8px
 }
 
+/* tag lurus & datar: nggak miring acak, nggak ada bayangan stiker */
 .scard .tags span {
   background: #fff;
   color: var(--indigo);
   font-weight: 600;
   padding: 9px 16px;
-  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .6);
-  transition: transform .5s var(--spring)
-}
-
-.scard .tags span:nth-child(3n+1) {
-  transform: rotate(-4deg)
-}
-
-.scard .tags span:nth-child(3n+2) {
-  transform: rotate(3deg)
-}
-
-.scard .tags span:nth-child(3n) {
-  transform: rotate(-1.5deg)
+  box-shadow: none;
+  transition: background-color .3s var(--ease)
 }
 
 @media(hover:hover) {
   .scard .tags span:hover {
-    transform: rotate(0) scale(1.06)
-  }
-
-  .pc .scard .tags span:hover {
-    transform: rotate(0)
+    background: var(--lav2)
   }
 }
 
+/* logo tools & AI: knockout putih tanpa plat (sama kayak logo Kemendikdasmen/LPDP) */
 .tool .ico {
-  background: #fff
+  background: transparent
+}
+
+.tool .ico img {
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  filter: brightness(0) invert(1)
+}
+
+.tool .ico b {
+  color: var(--lav2)
 }
 
 /* ---------- decision support (indigo): 3 AI, ikon gede + nama ---------- */
@@ -1572,24 +1573,24 @@ h4 {
 }
 
 .aitools .ico {
-  width: clamp(72px, 22vw, 120px);
-  height: clamp(72px, 22vw, 120px);
-  border-radius: 28%
+  width: clamp(56px, 16vw, 88px);
+  height: clamp(56px, 16vw, 88px);
+  border-radius: 0
 }
 
 .aitools .ico img {
-  inset: 22%;
-  width: 56%;
-  height: 56%
+  inset: 6%;
+  width: 88%;
+  height: 88%
 }
 
 .aitools em {
   font-style: normal;
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 13px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  font-family: var(--label);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--lav2)
 }
 
@@ -1701,8 +1702,12 @@ h4 {
   color: var(--blue)
 }
 
+/* ikon kontak = garis satu warna, bukan ikon app warna-warni */
 .cgrid .cico {
-  filter: drop-shadow(0 4px 8px rgba(20, 16, 92, .25))
+  width: 28px;
+  height: 28px;
+  color: var(--blue);
+  filter: none
 }
 
 @media(max-width:480px) {
@@ -1822,4 +1827,40 @@ h4 {
 @media (prefers-reduced-motion: reduce) {
   .tlmore svg,
   .tlmore::after { animation: none !important }
+}
+
+/* ---------- efek loop: main sebentar terus berhenti (aturan: efek main SEKALI) ----------
+   mulai pas elemennya kelihatan, bukan pas halaman dibuka */
+.scrollhint::after {
+  animation-iteration-count: 3
+}
+
+.shine::after,
+.ev.c-red::after,
+.pev.red::after {
+  animation-iteration-count: 2
+}
+
+.calstage:not(.settled) .ev::after,
+.calstage:not(.settled) .pev::after,
+.rv:not(.in) .shine::after {
+  animation-play-state: paused
+}
+
+.vd i {
+  animation-iteration-count: 1
+}
+
+.rv:not(.in) .vd i {
+  animation-play-state: paused
+}
+
+.tlmore[aria-expanded="false"] svg,
+.tlmore[aria-expanded="false"]::after {
+  animation-iteration-count: 3
+}
+
+.tlmore:not(.in) svg,
+.tlmore:not(.in)::after {
+  animation-play-state: paused
 }
