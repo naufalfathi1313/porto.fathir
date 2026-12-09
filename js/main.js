@@ -480,6 +480,8 @@
     }),
     tl = document.getElementById('tl'),
     tlfill = document.getElementById('tlfill'),
+    lbPhone = document.getElementById('lbPhone'),
+    lbImg = document.getElementById('lbImg'),
     tis = [].slice.call(document.querySelectorAll('#tl .ti')),
     links = [].slice.call(document.querySelectorAll('.nav ul a')),
     here = document.getElementById('here'),
@@ -525,6 +527,12 @@
     pillVids.forEach(tryPlay);
     updateRope();
     updateCal();
+    // HP link-in-bio: isi layarnya ikut turun pelan pas HP-nya lewat layar
+    if (!reduce) {
+      var lr = lbPhone.getBoundingClientRect(),
+        lp = Math.min(Math.max((vh * .6 - lr.top) / (vh * .6 + lr.height * .5), 0), 1);
+      lbImg.style.transform = 'translateY(' + (-lp * Math.max(lbImg.offsetHeight - lbImg.parentNode.clientHeight, 0)) + 'px)';
+    }
     // timeline fill
     var tr = tl.getBoundingClientRect(),
       tp = Math.min(Math.max((vh * .6 - tr.top) / tr.height, 0), 1);
@@ -598,7 +606,7 @@
   // - link lain: sorotan di belakangnya; teks: kursornya jadi garis ketik
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     var LIFT = '.tool .ico, .talkgo, .cgrid a, .nav .cta, .btn, .calfull, .snd, .scard .tags span, #prio li, .cal .ev, .week span, .chip, .badge',
-      FLOAT = '.think3 li, .prioCard, .tbody, .mcard, .ncard, .ecard, .scard, .vslot, .fact, .imgal figure, .stat, .bignum .n, .pwin, .cookie, h1, h2, .quote blockquote, .talk',
+      FLOAT = '.think3 li, .prioCard, .tbody, .mcard, .ncard, .ecard, .scard, .vslot, .fact, .imgal figure, .stat, .bignum .n, .pwin, .lbphone, .cookie, h1, h2, .quote blockquote, .talk',
       TEXT = 'p, h1, h2, h3, h4, li, blockquote, dt, dd, figcaption',
       cur = document.createElement('div'),
       px = -99, py = -99, cx = -99, cy = -99, cSize = '',
