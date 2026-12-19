@@ -145,11 +145,6 @@
           <h2 class="rv" style="--d:1">Mahasiswa Multitasking <span class="t2">Triple Job</span></h2>
         </div>
       </div>
-      <div class="rope rv" id="rope" role="img" aria-label="Tali kusut berisi kegiatan seperti kuliah, UTS, UAS, kerja, project, dan me time, yang jadi lurus setelah priority list dibuat">
-        <svg class="ropesvg" aria-hidden="true"><path class="r0" id="ropeBack"/><path class="r1" id="ropePath"/></svg>
-        <span class="rk k1 main" data-t="0.07">Kuliah</span><span class="rk k1" data-t="0.52">UTS</span><span class="rk k1" data-t="0.31">UAS</span><span class="rk k1" data-t="0.83">Kerja kelompok</span><span class="rk k2" data-t="0.19">Kerja</span><span class="rk k2" data-t="0.64">Project</span><span class="rk k2" data-t="0.42">Bikin konten</span><span class="rk k3" data-t="0.95">Organisasi</span><span class="rk k4" data-t="0.12">Self reward</span><span class="rk k4" data-t="0.73">Me time</span>
-      </div>
-      <p class="rope-note rv">Awalnya semua numpuk jadi satu. Habis dipecah jadi yang paling gampang dikerjain dan masih mungkin, baru lurus, dengan <b>kuliah tetap prioritas utama</b>.</p>
       <div class="steps">
         <div class="step plancard rv">
           <div class="plantext">
@@ -309,26 +304,11 @@
 
 <!-- RESULT -->
 <div id="result">
-<section class="block">
+<!-- WORK -->
+<section class="block" id="karya">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow rv">Result</p>
-      <h2 class="rv" style="--d:1">The receipts</h2>
-    </div>
-    <div class="nums">
-      <div class="ncard rv" style="--d:1"><div class="v" data-count="50">0</div><div class="l">video dalam 6 bulan</div><div class="s">Kantor Imigrasi Karawang</div></div>
-      <div class="ncard rv" style="--d:2"><div class="v" data-count="400" data-suffix="+">0</div><div class="l">peserta bootcamp</div><div class="s">Kredensial Mikro Guru</div></div>
-      <div class="ncard rv" style="--d:3"><div class="v" data-count="32" data-suffix="K">0</div><div class="l">views satu post kolab</div><div class="s">views tertinggi pada akun @himapaiunsika.</div></div>
-      <div class="ncard rv" style="--d:4"><div class="v">2→6</div><div class="l">tim publikasi tumbuh</div><div class="s">OSIS SMKN 1 Karawang</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- WORK -->
-<section class="block" id="karya" style="padding-top:0">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow rv">Featured</p>
       <h2 class="rv" style="--d:1">Projects I ran</h2>
     </div>
     <div class="work">
@@ -339,8 +319,6 @@
           <p class="org">BNET Academy × Kemendikdasmen</p>
           <p>Pelatihan nasional Kemendikdasmen × LPDP, BNET Academy jadi mitra industrinya. Saya pegang publikasinya, dan 2026 tahun kedua saya dipercaya lead lagi.</p>
           <ul>
-            <li><b>400+ peserta</b> di 3 Pelatihan: NE, CO, FTTH</li>
-            <li><b>Lead tim publikasi 5 orang</b>, fokus ngejar target.</li>
             <li><b>Operator sertifikasi Moodle LMS</b>: data peserta sampai terbit sertifikat & digital badge.</li>
           </ul>
         </div>
@@ -360,9 +338,8 @@
           <p class="org">Kelas I Non-TPI · Video Editor & Talent, Divisi Teknologi Informasi dan Komunikasi</p>
           <p>Pegang konten Publikasi Instagram @imigrasi.karawang dari hulu ke hilir, dari ide sampai final edit.</p>
           <ul>
-            <li>PKL rencananya 3 bulan, <b>diperpanjang jadi 6 bulan</b> based on performance</li>
-            <li>Hasil kerja saya <b>jadi standar</b> buat anak PKL berikutnya, dan saya sendiri rekomendasiin penggantinya</li>
-            <li>Sekalian jadi <b>Junior Network Engineer</b>: Gelar Kabel LAN & monitoring suhu ruang server</li>
+            <li>Pengganti saya juga saya yang rekomendasiin</li>
+            <li>Sekalian jadi <b>Junior Network Engineer</b>: gelar kabel LAN & monitoring suhu ruang server</li>
           </ul>
         </div>
         <div class="facts imi">
@@ -435,15 +412,17 @@
       </div>
     </figure>
 
+    <details class="netmore rv">
+      <summary><span>Detail teknis & cara maintenance</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="netgrid">
-      <dl class="netspec rv">
+      <dl class="netspec">
         <div><dt>Jalur data</dt><dd><b>Tailscale</b> (WireGuard): CCTV 5 dapur ke server pusat BGN, terenkripsi</dd></div>
         <div><dt>Jalur maintenance</dt><dd><b>ZeroTier</b>: laptop saya ke gateway, terpisah dari jalur data (out-of-band)</dd></div>
         <div><dt>Gateway</dt><dd><b>Ubuntu Server</b> di tiap dapur, jembatan LAN CCTV ke VPN</dd></div>
         <div><dt>Akses</dt><dd>Tanpa port forwarding atau IP publik, NAT traversal diurus VPN mesh</dd></div>
         <div><dt>Scale</dt><dd>Cinangka dulu, lalu <b>4 SPPG lain</b>. Site baru tinggal pasang Ubuntu dan join Tailscale</dd></div>
       </dl>
-      <div class="netops rv" style="--d:1">
+      <div class="netops">
         <h3>Cara saya maintenance dari jauh</h3>
         <ol>
           <li><span class="n">1</span><p>Laptop join jaringan <b>ZeroTier</b> yang sama dengan gateway dapur</p></li>
@@ -452,6 +431,7 @@
         </ol>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -499,7 +479,7 @@
         <p class="eyebrow">Project-based</p>
         <h3>Content Creator</h3>
         <p class="major">HIMAKOM · Himpunan Mahasiswa Ilmu Komunikasi UNSIKA</p>
-        <p>Kerja sama <b>barter value</b> buat promosiin Communication Youth Expo 2025 yang ngundang Perunggu. Kontennya tembus <b>34K views</b> di TikTok @naufalfathir.</p>
+        <p>Promosiin Communication Youth Expo 2025 (guest: Perunggu) lewat <b>barter value</b>. Kontennya tembus <b>34K views</b> di TikTok.</p>
       </article>
       <article class="ecard rv" style="--d:3">
         <p class="eyebrow">Present</p>
@@ -511,13 +491,13 @@
         <p class="eyebrow">Present</p>
         <h3>Master of Ceremony & Content Creator</h3>
         <p class="major">BEM · Badan Eksekutif Mahasiswa Fakultas Ilmu Komputer UNSIKA</p>
-        <p>Bawain acara <b>Fasilkom Fest 2026</b>, event teknologi hybrid dengan <b>1.000+ peserta nasional</b>: seminar, lomba, dan expo komputer. Sekaligus jadi talent di konten publikasinya.</p>
+        <p>MC <b>Fasilkom Fest 2026</b>, event teknologi hybrid dengan <b>1.000+ peserta nasional</b>. Juga jadi talent di konten publikasinya.</p>
       </article>
       <article class="ecard rv" style="--d:5">
         <p class="eyebrow">Project-based</p>
         <h3>Moderator & Content Creator</h3>
         <p class="major">HIMAPAI · Himpunan Mahasiswa Pendidikan Agama Islam UNSIKA</p>
-        <p>Jadi moderator di Graphic Design Workshop, sekaligus bikin konten buat narik audiensnya. Post kolaborasinya tembus <b>32K views</b>, paling tinggi di akun @himapaiunsika.</p>
+        <p>Moderator Graphic Design Workshop dan bikin konten promosinya. Post kolab tembus <b>32K views</b>, tertinggi di @himapaiunsika.</p>
       </article>
     </div>
   </div>
@@ -619,7 +599,7 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Kalender Oktober 2026" aria-hidden="true">
   <button type="button" class="x" id="lbClose" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="lbpan"><img id="lbImg" alt="Kalender Oktober 2026 Fathir ukuran penuh"></div>
+  <div class="lbpan"><img id="calImg" alt="Kalender Oktober 2026 Fathir ukuran penuh"></div>
 </div>
 
 

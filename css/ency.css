@@ -77,7 +77,6 @@ h1,
 h2,
 .bignum .n,
 .stat .v,
-.ncard .v,
 .fact .v,
 .pcard h3,
 .scard h3,
@@ -1194,46 +1193,10 @@ h4 {
   margin-top: 22px
 }
 
-#result > .block:first-child,
 #pendidikan,
 #Experience > .block:first-child,
 .closing {
   background: #fff
-}
-
-/* angka hasil: gaya statistik referensi */
-.nums {
-  gap: 0
-}
-
-.ncard {
-  background: none;
-  box-shadow: none;
-  border-radius: 0;
-  border-left: 1px solid var(--line);
-  padding: 4px 24px 8px
-}
-
-.ncard .v {
-  font-size: clamp(64px, 7.4vw, 104px);
-  letter-spacing: 0;
-  color: var(--blue)
-}
-
-.ncard .l {
-  font-weight: 600;
-  color: var(--ink)
-}
-
-@media(max-width:900px) {
-  .nums {
-    row-gap: 28px
-  }
-
-  .ncard:nth-child(odd) {
-    border-left: 0;
-    padding-left: 0
-  }
 }
 
 /* karya (biru, kartu putih) */
@@ -2042,7 +2005,7 @@ h4 {
     grid-column: 1 / -1;
     grid-row: 1;
     justify-self: center;
-    width: min(280px, 70vw)
+    width: min(240px, 64vw)
   }
 
   .lbnotes {
@@ -2346,6 +2309,43 @@ h4 {
   .netgrid {
     grid-template-columns: 1fr
   }
+}
+
+/* spec + cara maintenance dilipat, biar section-nya pendek; dibuka lewat pil putih */
+.netmore {
+  margin-top: 16px
+}
+
+.netmore summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--indigo);
+  font-size: 15px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.32, .72, 0, 1)
+}
+
+.netmore summary::-webkit-details-marker {
+  display: none
+}
+
+.netmore summary:active {
+  transform: scale(.95)
+}
+
+.netmore summary svg {
+  transition: transform .45s cubic-bezier(.32, .72, 0, 1)
+}
+
+.netmore[open] summary svg {
+  transform: rotate(180deg)
 }
 
 /* HP: topologi versi berdiri */
