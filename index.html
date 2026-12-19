@@ -424,7 +424,7 @@
     <div class="head">
       <p class="eyebrow rv">Network build · 2026</p>
       <h2 class="rv" style="--d:1">45+ CCTV, one private network</h2>
-      <p class="lead rv" style="--d:2">CCTV 5 dapur MBG nyambung ke sistem pusat BGN lewat Tailscale. Maintenance-nya saya pegang dari jauh pakai ZeroTier. Semua jalan di Ubuntu.</p>
+      <p class="lead rv" style="--d:2">CCTV 5 dapur MBG nyambung ke sistem pusat BGN lewat Tailscale, dengan Ubuntu sebagai gateway di dapur. Maintenance-nya saya pegang dari jauh pakai ZeroTier.</p>
     </div>
 
     <div class="netnums">
@@ -434,12 +434,12 @@
     </div>
 
     <ul class="netpoints">
-      <li class="rv"><b>Site-to-cloud</b>: CCTV tiap dapur masuk ke sistem pusat BGN lewat tunnel Tailscale, terenkripsi WireGuard</li>
-      <li class="rv" style="--d:1"><b>Ubuntu Server</b> jadi edge gateway di dapur: jembatan antara LAN CCTV dan jaringan privat</li>
-      <li class="rv" style="--d:2"><b>Out-of-band management</b>: jalur maintenance (ZeroTier) dipisah dari jalur data (Tailscale)</li>
-      <li class="rv" style="--d:3"><b>Tanpa port forwarding</b> & IP publik: NAT traversal diurus VPN mesh</li>
-      <li class="rv" style="--d:4"><b>Scale 1 → 5 site</b>: mulai dari Cinangka, lanjut dipercaya 4 SPPG lain, total 45+ kamera</li>
-      <li class="rv" style="--d:5"><b>Di Cinangka</b>: 9 CCTV Hikvision + Wi-Fi seamless roaming 3 AP Ubiquiti</li>
+      <li class="rv">CCTV tiap dapur masuk ke sistem pusat BGN lewat tunnel <b>Tailscale</b> yang terenkripsi WireGuard</li>
+      <li class="rv" style="--d:1"><b>Ubuntu Server</b> di dapur jadi edge gateway antara LAN CCTV dan jaringan privat</li>
+      <li class="rv" style="--d:2">Jalur maintenance saya lewat <b>ZeroTier</b>, terpisah dari jalur data Tailscale (istilahnya out-of-band management)</li>
+      <li class="rv" style="--d:3">Gak pakai port forwarding atau IP publik, karena NAT traversal udah diurus <b>VPN mesh</b>-nya</li>
+      <li class="rv" style="--d:4">Mulai dari Cinangka, lalu dipercaya <b>4 SPPG lain</b>, jadi 5 site dengan 45+ kamera</li>
+      <li class="rv" style="--d:5">Di Cinangka sekalian pasang <b>9 CCTV</b> Hikvision dan Wi-Fi seamless roaming <b>3 AP</b> Ubiquiti</li>
     </ul>
 
     <figure class="topo rv" aria-label="Topologi: laptop saya masuk lewat ZeroTier ke server Ubuntu di 5 dapur SPPG, CCTV dari tiap dapur dikirim lewat Tailscale ke sistem pusat BGN">
@@ -463,9 +463,8 @@
     <div class="netops">
       <h3 class="rv">Cara saya maintenance dari jauh</h3>
       <ol>
-        <li class="rv" style="--d:1"><span class="k">01 · ZeroTier</span><h4>Masuk ke jaringan dapur</h4><p>Laptop saya gabung ke jaringan privat yang sama dengan server Ubuntu di dapur. Gak perlu IP publik, gak perlu ke lokasi.</p></li>
-        <li class="rv" style="--d:2"><span class="k">02 · Ubuntu</span><h4>Cek & benerin dari server</h4><p>Kamera offline atau stream putus kelihatan dari server, langsung dibenerin dari jauh.</p></li>
-        <li class="rv" style="--d:3"><span class="k">03 · Tailscale</span><h4>Jalur BGN gak keganggu</h4><p>Tailscale khusus kirim CCTV ke BGN, ZeroTier khusus maintenance. Saya ngoprek tanpa ganggu yang lagi dipantau pusat.</p></li>
+        <li class="rv" style="--d:1"><span class="k">01 · ZeroTier</span><h4>Masuk ke jaringan dapur</h4><p>Laptop saya gabung ke jaringan privat yang sama dengan server Ubuntu di dapur, jadi saya bisa masuk tanpa datang ke lokasi.</p></li>
+        <li class="rv" style="--d:2"><span class="k">02 · Ubuntu</span><h4>Cek & benerin dari server</h4><p>Dari server saya cek kamera yang offline atau stream yang putus, terus benerin dari situ.</p></li>
       </ol>
     </div>
 
@@ -492,7 +491,7 @@
       <div class="ti hl"><div class="when">Agu 2025 – Present</div><div class="tbody"><span class="badge">Featured</span><h4>Social Media Specialist</h4><p class="torg">BNET Academy · Kontrak</p><p><b>1,45M views</b> di Q2 2026 · ~10×&nbsp;target&nbsp;OKR.</p></div></div>
       <div class="ti"><div class="when">Agu 2025 – Jan 2026 · 6 bulan</div><div class="tbody"><h4>Freelance Video Editor & Producer</h4><p class="torg">RS Dewi Sri Karawang · Project-based</p><p>Produksi & editing video rumah sakit.</p></div></div>
       <div class="ti hl"><div class="when">Nov – Des 2025 · Okt – Nov 2026</div><div class="tbody"><span class="badge">Featured</span><h4>Creative Director</h4><p class="torg">Kredensial Mikro Guru · BNET Academy × Kemendikdasmen</p><p><b>400+ peserta</b> · lead 5 orang · batch&nbsp;ke-2.</p></div></div>
-      <div class="ti hl"><div class="when">Jan 2026 – Present</div><div class="tbody"><span class="badge">Featured</span><h4>Network Engineer</h4><p class="torg">SPPG Cinangka, Purwakarta · 5 SPPG</p><p><b>45+ CCTV</b> live ke BGN via Tailscale · remote maintenance ZeroTier · <a class="tlink" href="#netbuild">lihat topologi</a></p></div></div>
+      <div class="ti hl"><div class="when">Jan 2026 – Present</div><div class="tbody"><span class="badge">Featured</span><h4>Network Engineer</h4><p class="torg">SPPG Cinangka, Purwakarta + 4 SPPG lain</p><p><b>45+ CCTV</b> live ke BGN via Tailscale · remote maintenance ZeroTier · <a class="tlink" href="#netbuild">lihat topologi</a></p></div></div>
       <div class="ti"><div class="when">Jul 2026 – Present</div><div class="tbody"><h4>Freelance Video Editor</h4><p class="torg">Noetra</p></div></div>
     </div>
     <button type="button" class="tlmore" id="tlMore" aria-controls="tl" aria-expanded="false" data-seen><span>Lihat semua (9)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
