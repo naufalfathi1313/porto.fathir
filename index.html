@@ -377,45 +377,13 @@
           <figure class="wide rv" style="--d:3"><img src="assets/img/imigrasi-editing.jpg" alt="Saya lagi editing video di Kantor Imigrasi Karawang" loading="lazy" width="1200" height="1200"><figcaption>Lagi edit di kantor</figcaption></figure>
         </div>
       </article>
-
-      <!-- CCTV dapur SPPG nyambung ke sistem pusat BGN, setup-nya di Ubuntu -->
-      <article class="wcard rv" id="cctv">
-        <div>
-          <p class="eyebrow"><b>04</b> · Network Engineer · 2026</p>
-          <h3>CCTV dapur SPPG, live ke BGN</h3>
-          <p class="org">Program MBG · Badan Gizi Nasional</p>
-          <p>BGN wajibin CCTV tiap dapur MBG nyambung ke sistem pusat. Saya yang setup koneksinya pakai Ubuntu, dari kamera di dapur sampai bisa dipantau BGN.</p>
-          <ul>
-            <li>Mulai dari Cinangka, terus dipercaya <b>4 SPPG lain</b></li>
-            <li>Di Cinangka sekalian <b>9 CCTV</b> Hikvision + Wi-Fi <b>3&nbsp;AP</b> Ubiquiti</li>
-          </ul>
-        </div>
-        <div class="facts">
-          <div class="fact big flow">
-            <div class="v path"><span>CCTV</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>Ubuntu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>BGN</span></div>
-            <div class="l">Jalur yang saya setup</div>
-          </div>
-          <div class="fact"><div class="v">5</div><div class="l">SPPG live ke BGN</div></div>
-          <div class="fact"><div class="v">9</div><div class="l">CCTV Hikvision di Cinangka</div></div>
-        </div>
-        <div class="trusted">
-          <p class="eyebrow">Trusted by</p>
-          <ul>
-            <li><small>SPPG</small> Cinangka Purwakarta</li>
-            <li><small>SPPG</small> Pancawati 1</li>
-            <li><small>SPPG</small> Pancawati 3</li>
-            <li><small>SPPG</small> Adiarsa 1</li>
-            <li><small>SPPG</small> Puseurjaya</li>
-          </ul>
-        </div>
-      </article>
     </div>
 
     <div class="mini">
-      <article class="mcard rv" style="--d:1"><p class="eyebrow">05 · Event branding</p><h4>HIMAPAI Graphic Design Workshop</h4><p>Post kolab tembus 32K views, views tertinggi pada akun @himapaiunsika.</p></article>
-      <article class="mcard rv" style="--d:2"><p class="eyebrow">06 · Konten event · Agu 2026</p><h4>BNET Partner Summit 2026</h4><p>Planning & konten recap buat launching BNET Certified Teacher dan Young Network Camp.</p></article>
-      <article class="mcard rv" style="--d:3"><p class="eyebrow">07 · Poster & reel · 2026</p><h4>PKL Batch 13 & Division Spotlight</h4><p>Poster & reel recap buat 12 divisi PKL, lanjut seri reel 12 episode.</p></article>
-      <article class="mcard rv" style="--d:4"><p class="eyebrow">08 · IG designer · Okt 2026</p><h4>ILUNI SMKN 1 Karawang</h4><p>Feed IG, kalender konten, & brand board buat Reuni Akbar 31 Oktober 2026.</p></article>
+      <article class="mcard rv" style="--d:1"><p class="eyebrow">04 · Event branding</p><h4>HIMAPAI Graphic Design Workshop</h4><p>Post kolab tembus 32K views, views tertinggi pada akun @himapaiunsika.</p></article>
+      <article class="mcard rv" style="--d:2"><p class="eyebrow">05 · Konten event · Agu 2026</p><h4>BNET Partner Summit 2026</h4><p>Planning & konten recap buat launching BNET Certified Teacher dan Young Network Camp.</p></article>
+      <article class="mcard rv" style="--d:3"><p class="eyebrow">06 · Poster & reel · 2026</p><h4>PKL Batch 13 & Division Spotlight</h4><p>Poster & reel recap buat 12 divisi PKL, lanjut seri reel 12 episode.</p></article>
+      <article class="mcard rv" style="--d:4"><p class="eyebrow">07 · IG designer · Okt 2026</p><h4>ILUNI SMKN 1 Karawang</h4><p>Feed IG, kalender konten, & brand board buat Reuni Akbar 31 Oktober 2026.</p></article>
     </div>
   </div>
 </section>
@@ -450,6 +418,61 @@
   </div>
 </section>
 
+<!-- NETWORK BUILD: CCTV 5 dapur SPPG → BGN (Tailscale), maintenance remote (ZeroTier), semua di Ubuntu -->
+<section class="block" id="netbuild">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Network build · 2026</p>
+      <h2 class="rv" style="--d:1">45+ CCTV, one private network</h2>
+      <p class="lead rv" style="--d:2">CCTV 5 dapur MBG nyambung ke sistem pusat BGN lewat Tailscale. Maintenance-nya saya pegang dari jauh pakai ZeroTier. Semua jalan di Ubuntu.</p>
+    </div>
+
+    <div class="netnums">
+      <div class="rv" style="--d:1"><div class="v">45+</div><div class="l">CCTV live ke BGN</div></div>
+      <div class="rv" style="--d:2"><div class="v">5</div><div class="l">dapur SPPG</div></div>
+      <div class="rv" style="--d:3"><div class="v">2</div><div class="l">VPN, beda tugas</div></div>
+    </div>
+
+    <ul class="netpoints">
+      <li class="rv"><b>Site-to-cloud</b>: CCTV tiap dapur masuk ke sistem pusat BGN lewat tunnel Tailscale, terenkripsi WireGuard</li>
+      <li class="rv" style="--d:1"><b>Ubuntu Server</b> jadi edge gateway di dapur: jembatan antara LAN CCTV dan jaringan privat</li>
+      <li class="rv" style="--d:2"><b>Out-of-band management</b>: jalur maintenance (ZeroTier) dipisah dari jalur data (Tailscale)</li>
+      <li class="rv" style="--d:3"><b>Tanpa port forwarding</b> & IP publik: NAT traversal diurus VPN mesh</li>
+      <li class="rv" style="--d:4"><b>Scale 1 → 5 site</b>: mulai dari Cinangka, lanjut dipercaya 4 SPPG lain, total 45+ kamera</li>
+      <li class="rv" style="--d:5"><b>Di Cinangka</b>: 9 CCTV Hikvision + Wi-Fi seamless roaming 3 AP Ubiquiti</li>
+    </ul>
+
+    <figure class="topo rv" aria-label="Topologi: laptop saya masuk lewat ZeroTier ke server Ubuntu di 5 dapur SPPG, CCTV dari tiap dapur dikirim lewat Tailscale ke sistem pusat BGN">
+      <p class="tcap">Topologi · trusted by 5 SPPG</p>
+      <div class="tgrid">
+        <div class="tnode tme"><span class="k">Remote</span><b>Saya</b><span>laptop, dari mana aja</span></div>
+        <div class="tbus zt" aria-hidden="true"><span class="tag">ZeroTier</span></div>
+        <ol class="tsites">
+          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Cinangka Purwakarta</span></div></li>
+          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Pancawati 1</span></div></li>
+          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Pancawati 3</span></div></li>
+          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Adiarsa 1</span></div></li>
+          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Puseurjaya</span></div></li>
+        </ol>
+        <div class="tbus ts" aria-hidden="true"><span class="tag">Tailscale</span></div>
+        <div class="tnode tbgn"><span class="k">Pusat pantau</span><img class="bgnlogo" src="assets/img/logo-bgn.webp" alt="Logo Badan Gizi Nasional" width="360" height="359" loading="lazy"><b>BGN</b><span>Badan Gizi Nasional</span></div>
+      </div>
+      <figcaption class="tlegend"><span class="site-k">Tiap dapur: CCTV + Ubuntu sebagai gateway</span><span class="ts">Tailscale: jalur data, CCTV ke BGN, terenkripsi WireGuard</span><span class="zt">ZeroTier: jalur maintenance saya, terpisah dari jalur data</span></figcaption>
+    </figure>
+
+    <div class="netops">
+      <h3 class="rv">Cara saya maintenance dari jauh</h3>
+      <ol>
+        <li class="rv" style="--d:1"><span class="k">01 · ZeroTier</span><h4>Masuk ke jaringan dapur</h4><p>Laptop saya gabung ke jaringan privat yang sama dengan server Ubuntu di dapur. Gak perlu IP publik, gak perlu ke lokasi.</p></li>
+        <li class="rv" style="--d:2"><span class="k">02 · Ubuntu</span><h4>Cek & benerin dari server</h4><p>Kamera offline atau stream putus kelihatan dari server, langsung dibenerin dari jauh.</p></li>
+        <li class="rv" style="--d:3"><span class="k">03 · Tailscale</span><h4>Jalur BGN gak keganggu</h4><p>Tailscale khusus kirim CCTV ke BGN, ZeroTier khusus maintenance. Saya ngoprek tanpa ganggu yang lagi dipantau pusat.</p></li>
+      </ol>
+    </div>
+
+    <ul class="netstack rv" aria-label="Stack yang dipakai"><li>Ubuntu Server</li><li>Tailscale</li><li>ZeroTier</li><li>Hikvision</li><li>Ubiquiti</li></ul>
+  </div>
+</section>
+
 </div>
 
 <!-- PROSES -->
@@ -469,7 +492,7 @@
       <div class="ti hl"><div class="when">Agu 2025 – Present</div><div class="tbody"><span class="badge">Featured</span><h4>Social Media Specialist</h4><p class="torg">BNET Academy · Kontrak</p><p><b>1,45M views</b> di Q2 2026 · ~10×&nbsp;target&nbsp;OKR.</p></div></div>
       <div class="ti"><div class="when">Agu 2025 – Jan 2026 · 6 bulan</div><div class="tbody"><h4>Freelance Video Editor & Producer</h4><p class="torg">RS Dewi Sri Karawang · Project-based</p><p>Produksi & editing video rumah sakit.</p></div></div>
       <div class="ti hl"><div class="when">Nov – Des 2025 · Okt – Nov 2026</div><div class="tbody"><span class="badge">Featured</span><h4>Creative Director</h4><p class="torg">Kredensial Mikro Guru · BNET Academy × Kemendikdasmen</p><p><b>400+ peserta</b> · lead 5 orang · batch&nbsp;ke-2.</p></div></div>
-      <div class="ti"><div class="when">Jan 2026 – Present</div><div class="tbody"><h4>Network Engineer</h4><p class="torg">SPPG Cinangka, Purwakarta</p><p><b>9 CCTV</b> Hikvision · Wi-Fi <b>3&nbsp;AP</b>&nbsp;Ubiquiti · CCTV live ke BGN di <b>5&nbsp;SPPG</b>.</p></div></div>
+      <div class="ti hl"><div class="when">Jan 2026 – Present</div><div class="tbody"><span class="badge">Featured</span><h4>Network Engineer</h4><p class="torg">SPPG Cinangka, Purwakarta · 5 SPPG</p><p><b>45+ CCTV</b> live ke BGN via Tailscale · remote maintenance ZeroTier · <a class="tlink" href="#netbuild">lihat topologi</a></p></div></div>
       <div class="ti"><div class="when">Jul 2026 – Present</div><div class="tbody"><h4>Freelance Video Editor</h4><p class="torg">Noetra</p></div></div>
     </div>
     <button type="button" class="tlmore" id="tlMore" aria-controls="tl" aria-expanded="false" data-seen><span>Lihat semua (9)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -549,11 +572,11 @@
     <div class="head">
       <p class="eyebrow rv">Skills</p>
       <h2 class="rv" style="--d:1">Creative, Network, Data</h2>
-      <p class="lead rv" style="--d:2;margin-top:16px;max-width:36ch">Saya bikin kontennya, dan paham teknis di baliknya: MikroTik, VLAN, sampai FTTH.</p>
+      <p class="lead rv" style="--d:2;margin-top:16px;max-width:36ch">Saya bikin kontennya, dan paham teknis di baliknya: MikroTik, VLAN, FTTH, sampai VPN buat 45+ CCTV.</p>
     </div>
     <div class="skills">
       <div class="scard rv" style="--d:1"><h3>Creative</h3><div class="tags"><span>Videografi</span><span>Fotografi</span><span>Short-form editing</span><span>Content strategy</span><span>Copywriting ID/EN</span><span>Desain poster & feed</span></div></div>
-      <div class="scard rv" style="--d:2"><h3>Network</h3><div class="tags"><span>MikroTik</span><span>VLAN</span><span>IP & subnetting</span><span>Instalasi WiFi</span><span>FTTH</span><span>Kabel LAN</span></div></div>
+      <div class="scard rv" style="--d:2"><h3>Network</h3><div class="tags"><span>MikroTik</span><span>VLAN</span><span>IP & subnetting</span><span>Ubuntu Server</span><span>Tailscale & ZeroTier VPN</span><span>CCTV & NVR</span><span>Instalasi WiFi</span><span>FTTH</span><span>Kabel LAN</span></div></div>
       <div class="scard rv" style="--d:3"><h3>Tools & Data</h3><div class="tools"><div class="trow"><span class="tool" title="Figma" aria-label="Figma"><span class="ico"><b>Fg</b><img src="assets/icons/figma.svg" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span></span><span class="tool" title="CapCut" aria-label="CapCut"><span class="ico"><b>Cc</b><img src="assets/icons/capcut.png" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span></span><span class="tool" title="Magnific" aria-label="Magnific"><span class="ico"><b>Mg</b><img src="assets/icons/magnific.png" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span></span></div><div class="trow"><span class="tool" title="Google" aria-label="Google"><span class="ico"><b>G</b><img src="assets/icons/google.svg" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span></span><span class="tool" title="VS Code" aria-label="VS Code"><span class="ico"><b>VS</b><img src="assets/icons/vscode.svg" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span></span></div></div></div>
     </div>
   </div>
