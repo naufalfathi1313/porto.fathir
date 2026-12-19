@@ -418,7 +418,7 @@
   </div>
 </section>
 
-<!-- NETWORK BUILD: CCTV 5 dapur SPPG → BGN (Tailscale), maintenance remote (ZeroTier), semua di Ubuntu -->
+<!-- NETWORK BUILD v2: CCTV 5 dapur SPPG → BGN (Tailscale), maintenance remote (ZeroTier), gateway Ubuntu. Topologi = SVG (desktop mendatar, HP berdiri) -->
 <section class="block" id="netbuild">
   <div class="wrap">
     <div class="head">
@@ -427,48 +427,31 @@
       <p class="lead rv" style="--d:2">CCTV 5 dapur MBG nyambung ke sistem pusat BGN lewat Tailscale, dengan Ubuntu sebagai gateway di dapur. Maintenance-nya saya pegang dari jauh pakai ZeroTier.</p>
     </div>
 
-    <div class="netnums">
-      <div class="rv" style="--d:1"><div class="v">45+</div><div class="l">CCTV live ke BGN</div></div>
-      <div class="rv" style="--d:2"><div class="v">5</div><div class="l">dapur SPPG</div></div>
-      <div class="rv" style="--d:3"><div class="v">2</div><div class="l">VPN, beda tugas</div></div>
-    </div>
-
-    <ul class="netpoints">
-      <li class="rv">CCTV tiap dapur masuk ke sistem pusat BGN lewat tunnel <b>Tailscale</b> yang terenkripsi WireGuard</li>
-      <li class="rv" style="--d:1"><b>Ubuntu Server</b> di dapur jadi edge gateway antara LAN CCTV dan jaringan privat</li>
-      <li class="rv" style="--d:2">Jalur maintenance saya lewat <b>ZeroTier</b>, terpisah dari jalur data Tailscale (istilahnya out-of-band management)</li>
-      <li class="rv" style="--d:3">Gak pakai port forwarding atau IP publik, karena NAT traversal udah diurus <b>VPN mesh</b>-nya</li>
-      <li class="rv" style="--d:4">Mulai dari Cinangka, lalu dipercaya <b>4 SPPG lain</b>, jadi 5 site dengan 45+ kamera</li>
-      <li class="rv" style="--d:5">Nambah site baru tinggal pasang gateway Ubuntu dan join ke <b>Tailscale</b>, dapur lain gak perlu diutak-atik</li>
-    </ul>
-
-    <figure class="topo rv" aria-label="Topologi: laptop saya masuk lewat ZeroTier ke server Ubuntu di 5 dapur SPPG, CCTV dari tiap dapur dikirim lewat Tailscale ke sistem pusat BGN">
-      <p class="tcap">Topologi · trusted by 5 SPPG</p>
-      <div class="tgrid">
-        <div class="tnode tme"><span class="k">Remote</span><b>Saya</b><span>laptop, dari mana aja</span></div>
-        <div class="tbus zt" aria-hidden="true"><span class="tag">ZeroTier</span></div>
-        <ol class="tsites">
-          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Cinangka Purwakarta</span></div></li>
-          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Pancawati 1</span></div></li>
-          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Pancawati 3</span></div></li>
-          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Adiarsa 1</span></div></li>
-          <li><div class="site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></svg><span class="nm"><small>SPPG</small> Puseurjaya</span></div></li>
-        </ol>
-        <div class="tbus ts" aria-hidden="true"><span class="tag">Tailscale</span></div>
-        <div class="tnode tbgn"><span class="k">Pusat pantau</span><img class="bgnlogo" src="assets/img/logo-bgn.webp" alt="Logo Badan Gizi Nasional" width="360" height="359" loading="lazy"><b>BGN</b><span>Badan Gizi Nasional</span></div>
+    <figure class="netwin rv">
+      <div class="winbar" aria-hidden="true"><i></i><i></i><i></i><span>topologi · 5 site → BGN</span></div>
+      <div class="netcanvas">
+        <svg class="topo-d" viewBox="0 0 1000 620" role="img" aria-labelledby="topoT"><title id="topoT">Topologi: laptop saya masuk lewat ZeroTier ke gateway Ubuntu di 5 dapur SPPG; CCTV tiap dapur dikirim lewat Tailscale ke sistem pusat BGN</title><defs><symbol id="camD" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></g></symbol></defs><path class="zt" d="M160,310 C235,310 235,130 310,130" style="--i:0"/><path class="ts dr" pathLength="1" d="M690,130 C760,130 750,310 820,310" style="--i:0"/><path class="zt" d="M160,310 C235,310 235,220 310,220" style="--i:1"/><path class="ts dr" pathLength="1" d="M690,220 C760,220 750,310 820,310" style="--i:1"/><path class="zt" d="M160,310 C235,310 235,310 310,310" style="--i:2"/><path class="ts dr" pathLength="1" d="M690,310 C760,310 750,310 820,310" style="--i:2"/><path class="zt" d="M160,310 C235,310 235,400 310,400" style="--i:3"/><path class="ts dr" pathLength="1" d="M690,400 C760,400 750,310 820,310" style="--i:3"/><path class="zt" d="M160,310 C235,310 235,490 310,490" style="--i:4"/><path class="ts dr" pathLength="1" d="M690,490 C760,490 750,310 820,310" style="--i:4"/><g class="node"><rect x="20" y="250" width="140" height="120" rx="20"/><text class="tk" x="90" y="284" text-anchor="middle">Remote</text><text class="tn" x="90" y="326" text-anchor="middle" font-size="36">SAYA</text><text class="ts2" x="90" y="350" text-anchor="middle">laptop</text></g><g class="site"><rect x="310" y="100" width="380" height="60" rx="14"/><use href="#camD" x="328" y="118" width="24" height="24" class="cam"/><text class="tn" x="366" y="138" font-size="21"><tspan class="pre">SPPG </tspan>CINANGKA PURWAKARTA</text><circle cx="614" cy="130" r="4" class="on"/><text class="tk" x="626" y="134">Ubuntu</text></g><g class="site"><rect x="310" y="190" width="380" height="60" rx="14"/><use href="#camD" x="328" y="208" width="24" height="24" class="cam"/><text class="tn" x="366" y="228" font-size="21"><tspan class="pre">SPPG </tspan>PANCAWATI 1</text><circle cx="614" cy="220" r="4" class="on"/><text class="tk" x="626" y="224">Ubuntu</text></g><g class="site"><rect x="310" y="280" width="380" height="60" rx="14"/><use href="#camD" x="328" y="298" width="24" height="24" class="cam"/><text class="tn" x="366" y="318" font-size="21"><tspan class="pre">SPPG </tspan>PANCAWATI 3</text><circle cx="614" cy="310" r="4" class="on"/><text class="tk" x="626" y="314">Ubuntu</text></g><g class="site"><rect x="310" y="370" width="380" height="60" rx="14"/><use href="#camD" x="328" y="388" width="24" height="24" class="cam"/><text class="tn" x="366" y="408" font-size="21"><tspan class="pre">SPPG </tspan>ADIARSA 1</text><circle cx="614" cy="400" r="4" class="on"/><text class="tk" x="626" y="404">Ubuntu</text></g><g class="site"><rect x="310" y="460" width="380" height="60" rx="14"/><use href="#camD" x="328" y="478" width="24" height="24" class="cam"/><text class="tn" x="366" y="498" font-size="21"><tspan class="pre">SPPG </tspan>PUSEURJAYA</text><circle cx="614" cy="490" r="4" class="on"/><text class="tk" x="626" y="494">Ubuntu</text></g><g class="node bgn"><rect x="820" y="200" width="160" height="220" rx="20"/><text class="tk" x="900" y="232" text-anchor="middle">Pusat pantau</text><image href="assets/img/logo-bgn.webp" x="858" y="246" width="84" height="84"/><text class="tn" x="900" y="374" text-anchor="middle" font-size="36">BGN</text><text class="ts2" x="900" y="398" text-anchor="middle">Badan Gizi Nasional</text></g><g class="hand"><text x="22" y="118">ZeroTier = pintu</text><text x="22" y="144">belakang buat saya</text><text x="22" y="170">maintenance</text><path class="ar" d="M128,182 C150,210 176,236 214,262"/><path class="ar" d="M200,262 L214,262 L211,248"/><text x="500" y="72" text-anchor="middle">45+ kamera, 5 dapur</text><path class="ar" d="M500,82 C500,90 500,94 500,98"/><path class="ar" d="M493,92 L500,99 L507,92"/><text x="900" y="150" text-anchor="middle">dipantau dari pusat</text><path class="ar" d="M900,160 C900,172 900,182 900,192"/><path class="ar" d="M893,186 L900,193 L907,186"/><text x="986" y="476" text-anchor="end">Tailscale = jalur data</text><text x="986" y="502" text-anchor="end">ke BGN, terenkripsi</text><path class="ar" d="M820,462 C790,440 770,410 756,370"/><path class="ar" d="M752,384 L756,370 L768,378"/><text x="500" y="588" text-anchor="middle">tiap dapur: CCTV + gateway Ubuntu</text><path class="ar" d="M500,562 C500,550 500,540 500,530"/><path class="ar" d="M493,536 L500,529 L507,536"/></g></svg>
+        <svg class="topo-m" viewBox="0 0 360 760" role="img" aria-labelledby="topoTm"><title id="topoTm">Topologi: laptop saya lewat ZeroTier ke 5 dapur SPPG; CCTV lewat Tailscale ke BGN</title><defs><symbol id="camM" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l12.5-3.4 1.6 5.8L4.6 13.3z"/><path d="M17.1 9.9l3.4-1.2v4.6l-3.4-.8M8.5 12.2l1.2 4.3H5.5"/><path d="M5.5 14v5"/></g></symbol></defs><path class="zt" d="M120,86 C120,108 22,104 22,132 L22,432"/><path class="ts dr" pathLength="1" d="M338,176 L338,528 C338,552 250,540 250,568" style="--i:5"/><path class="zt" d="M22,176 L44,176"/><path class="ts dr" pathLength="1" d="M316,176 L338,176" style="--i:0"/><path class="zt" d="M22,240 L44,240"/><path class="ts dr" pathLength="1" d="M316,240 L338,240" style="--i:1"/><path class="zt" d="M22,304 L44,304"/><path class="ts dr" pathLength="1" d="M316,304 L338,304" style="--i:2"/><path class="zt" d="M22,368 L44,368"/><path class="ts dr" pathLength="1" d="M316,368 L338,368" style="--i:3"/><path class="zt" d="M22,432 L44,432"/><path class="ts dr" pathLength="1" d="M316,432 L338,432" style="--i:4"/><g class="node"><rect x="96" y="16" width="168" height="70" rx="18"/><text class="tk" x="180" y="40" text-anchor="middle">Remote</text><text class="tn" x="180" y="74" text-anchor="middle" font-size="28">SAYA</text></g><g class="site"><rect x="44" y="150" width="272" height="52" rx="12"/><use href="#camM" x="56" y="166" width="20" height="20" class="cam"/><text class="tn" x="86" y="183" font-size="17"><tspan class="pre">SPPG </tspan>CINANGKA PURWAKARTA</text><circle cx="302" cy="176" r="4" class="on"/></g><g class="site"><rect x="44" y="214" width="272" height="52" rx="12"/><use href="#camM" x="56" y="230" width="20" height="20" class="cam"/><text class="tn" x="86" y="247" font-size="17"><tspan class="pre">SPPG </tspan>PANCAWATI 1</text><circle cx="302" cy="240" r="4" class="on"/></g><g class="site"><rect x="44" y="278" width="272" height="52" rx="12"/><use href="#camM" x="56" y="294" width="20" height="20" class="cam"/><text class="tn" x="86" y="311" font-size="17"><tspan class="pre">SPPG </tspan>PANCAWATI 3</text><circle cx="302" cy="304" r="4" class="on"/></g><g class="site"><rect x="44" y="342" width="272" height="52" rx="12"/><use href="#camM" x="56" y="358" width="20" height="20" class="cam"/><text class="tn" x="86" y="375" font-size="17"><tspan class="pre">SPPG </tspan>ADIARSA 1</text><circle cx="302" cy="368" r="4" class="on"/></g><g class="site"><rect x="44" y="406" width="272" height="52" rx="12"/><use href="#camM" x="56" y="422" width="20" height="20" class="cam"/><text class="tn" x="86" y="439" font-size="17"><tspan class="pre">SPPG </tspan>PUSEURJAYA</text><circle cx="302" cy="432" r="4" class="on"/></g><g class="node bgn"><rect x="60" y="568" width="240" height="104" rx="20"/><image href="assets/img/logo-bgn.webp" x="80" y="588" width="64" height="64"/><text class="tn" x="160" y="626" font-size="32">BGN</text><text class="ts2" x="160" y="650">Badan Gizi Nasional</text></g><g class="hand"><text x="350" y="118" text-anchor="end">ZeroTier = jalur maintenance</text><text x="176" y="514" text-anchor="middle">Tailscale = jalur data ke BGN</text><text x="180" y="716" text-anchor="middle">tiap dapur: CCTV + gateway Ubuntu</text><text x="180" y="744" text-anchor="middle">titik hijau = online</text></g></svg>
       </div>
-      <figcaption class="tlegend"><span class="site-k">Tiap dapur: CCTV + Ubuntu sebagai gateway</span><span class="ts">Tailscale: jalur data, CCTV ke BGN, terenkripsi WireGuard</span><span class="zt">ZeroTier: jalur maintenance saya, terpisah dari jalur data</span></figcaption>
     </figure>
 
-    <div class="netops">
-      <h3 class="rv">Cara saya maintenance dari jauh</h3>
-      <ol>
-        <li class="rv" style="--d:1"><span class="k">01 · ZeroTier</span><h4>Masuk ke jaringan dapur</h4><p>Laptop saya gabung ke jaringan privat yang sama dengan server Ubuntu di dapur, jadi saya bisa masuk tanpa datang ke lokasi.</p></li>
-        <li class="rv" style="--d:2"><span class="k">02 · Ubuntu</span><h4>Cek & benerin dari server</h4><p>Dari server saya cek kamera yang offline atau stream yang putus, terus benerin dari situ.</p></li>
-      </ol>
+    <div class="netgrid">
+      <dl class="netspec rv">
+        <div><dt>Jalur data</dt><dd><b>Tailscale</b> (WireGuard): CCTV 5 dapur ke server pusat BGN, terenkripsi</dd></div>
+        <div><dt>Jalur maintenance</dt><dd><b>ZeroTier</b>: laptop saya ke gateway, terpisah dari jalur data (out-of-band)</dd></div>
+        <div><dt>Gateway</dt><dd><b>Ubuntu Server</b> di tiap dapur, jembatan LAN CCTV ke VPN</dd></div>
+        <div><dt>Akses</dt><dd>Tanpa port forwarding atau IP publik, NAT traversal diurus VPN mesh</dd></div>
+        <div><dt>Scale</dt><dd>Cinangka dulu, lalu <b>4 SPPG lain</b>. Site baru tinggal pasang Ubuntu dan join Tailscale</dd></div>
+      </dl>
+      <div class="netops rv" style="--d:1">
+        <h3>Cara saya maintenance dari jauh</h3>
+        <ol>
+          <li><span class="n">1</span><p>Laptop join jaringan <b>ZeroTier</b> yang sama dengan gateway dapur</p></li>
+          <li><span class="n">2</span><p>Masuk ke server <b>Ubuntu</b> di dapur, tanpa datang ke lokasi</p></li>
+          <li><span class="n">3</span><p>Cek kamera yang offline atau stream yang putus, benerin dari situ</p></li>
+        </ol>
+      </div>
     </div>
-
-    <ul class="netstack rv" aria-label="Stack yang dipakai"><li>Ubuntu Server</li><li>Tailscale</li><li>ZeroTier</li><li>Hikvision</li></ul>
   </div>
 </section>
 
