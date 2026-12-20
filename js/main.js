@@ -49,13 +49,13 @@
 
   // lightbox kalender
   var lbx = document.getElementById('lb'),
-    lbImg = document.getElementById('lbImg'),
+    calImg = document.getElementById('calImg'),
     calOpen = document.getElementById('calOpen'),
     lbClose = document.getElementById('lbClose');
 
   function openLb() {
-    lbImg.src = calOpen.dataset.full;
-    lbImg.parentNode.scrollLeft = 0;
+    calImg.src = calOpen.dataset.full;
+    calImg.parentNode.scrollLeft = 0;
     lbx.classList.add('open');
     lbx.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -70,7 +70,7 @@
   }
   calOpen.addEventListener('click', openLb);
   lbx.addEventListener('click', function(e) {
-    if (e.target !== lbImg) closeLb();
+    if (e.target !== calImg) closeLb();
   });
   document.addEventListener('keydown', function(e) {
     if (!lbx.classList.contains('open')) return;
@@ -174,209 +174,6 @@
     calMeasure();
     calDraw(calCur);
   });
-
-  // tali kusut -> lurus: kata kegiatan numpuk, jadi urut pas priority list dibuat
-  var rope = document.getElementById('rope'),
-    ropeChips = [].slice.call(rope.querySelectorAll('.rk')),
-    ropeP = document.getElementById('ropePath'),
-    ropeB = document.getElementById('ropeBack'),
-    ropeShow = false,
-    ropeE = 0, // target dari scroll
-    ropeS = reduce ? 1 : 0, // posisi pegas (melenting)
-    ropeV = 0,
-    ropeT = 0,
-    ptr = { x: 0, y: 0, on: false, k: 0 },
-    ROPE_N = 120,
-    TAU = Math.PI * 2;
-
-  // tali kusut terus bergerak pelan (fase kurva geser), kata-katanya ikut hanyut
-  function tangle(s, W, H, time) {
-    var px = time / 1900,
-      py = time / 2300;
-    return [W * (.5 + .36 * Math.sin(TAU * 3 * s + .6 + px) + .12 * Math.sin(TAU * 8 * s + 1.3 - px * 1.7)),
-      H * (.5 + .34 * Math.sin(TAU * 4 * s + 2.1 + py) + .12 * Math.sin(TAU * 11 * s + .4 + py * 1.9))
-    ];
-  }
-
-  function straight(s, W, H) {
-    return [28 + s * (W - 56), H / 2];
-  }
-
-  // HP: tali nggak lurus ke bawah, tapi meliuk kiri-kanan kayak jalan ular,
-  // kata-katanya jadi manik yang dironce di talinya (2 per baris)
-  var SN = { key: '', pts: null, len: null, top: 26, pad: 8, n: 5, gap: 0, r: 0 };
-
-  function snakeBuild(W, H) {
-    var key = W + 'x' + H;
-    if (SN.key === key) return;
-    SN.key = key;
-    SN.gap = (H - SN.top * 2) / (SN.n - 1);
-    SN.r = SN.gap / 2;
-    var pts = [],
-      len = [0],
-      j, k;
-    for (k = 0; k < SN.n; k++) {
-      var run = snakeRun(k, W),
-        y = SN.top + k * SN.gap;
-      for (j = 0; j <= 40; j++) pts.push([run[0] + (run[1] - run[0]) * j / 40, y + snakeSag(j / 40)]);
-      if (k === SN.n - 1) break;
-      // belokan setengah lingkaran ke baris berikutnya
-      var dir = k % 2 ? -1 : 1,
-        cx = k % 2 ? SN.pad + SN.r : W - SN.pad - SN.r;
-      for (j = 1; j < 16; j++) {
-        var a = Math.PI * (j / 16 - .5);
-        pts.push([cx + dir * Math.cos(a) * SN.r, y + SN.r + Math.sin(a) * SN.r]);
-      }
-    }
-    for (j = 1; j < pts.length; j++) len.push(len[j - 1] + Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]));
-    SN.pts = pts;
-    SN.len = len;
-  }
-
-  // ujung awal & akhir tiap baris (baris genap ke kanan, ganjil ke kiri)
-  function snakeRun(k, W) {
-    var xL = SN.pad + SN.r,
-      xR = W - SN.pad - SN.r;
-    if (k % 2) return [xR, k === SN.n - 1 ? SN.pad : xL];
-    return [k === 0 ? SN.pad : xL, k === SN.n - 1 ? W - SN.pad : xR];
-  }
-
-  // talinya agak melengkung ke bawah di tengah baris, kayak tali beneran
-  function snakeSag(u) {
-    return Math.sin(Math.PI * Math.min(Math.max(u, 0), 1)) * 7;
-  }
-
-  function snakeAt(s) {
-    var L = SN.len[SN.len.length - 1] * s,
-      lo = 0,
-      hi = SN.len.length - 1;
-    while (hi - lo > 1) {
-      var mid = (lo + hi) >> 1;
-      if (SN.len[mid] < L) lo = mid;
-      else hi = mid;
-    }
-    var t = (L - SN.len[lo]) / (SN.len[hi] - SN.len[lo] || 1);
-    return [SN.pts[lo][0] + (SN.pts[hi][0] - SN.pts[lo][0]) * t, SN.pts[lo][1] + (SN.pts[hi][1] - SN.pts[lo][1]) * t];
-  }
-
-  // posisi manik: 2 kata per baris, jaraknya dibagi rata sesuai lebar kata
-  function snakeChip(i, W) {
-    var k = Math.floor(i / 2),
-      ltr = k % 2 === 0,
-      mate = ropeChips[i % 2 ? i - 1 : i + 1],
-      w = ropeChips[i].offsetWidth,
-      wm = mate ? mate.offsetWidth : 0,
-      left = (i % 2 === 0) === ltr,
-      wl = left ? w : wm,
-      wr = left ? wm : w,
-      x0 = SN.pad + SN.r * .35,
-      x1 = W - SN.pad - SN.r * .35,
-      g = Math.max((x1 - x0 - wl - wr) / 3, 0),
-      x = left ? x0 + g + wl / 2 : x1 - g - wr / 2,
-      run = snakeRun(k, W);
-    return [x, SN.top + k * SN.gap + snakeSag((x - run[0]) / (run[1] - run[0]))];
-  }
-
-  // kursor/jari menyibak tali dan kata
-  function push(p, k, R, F) {
-    if (!k) return p;
-    var dx = p[0] - ptr.x,
-      dy = p[1] - ptr.y,
-      d = Math.sqrt(dx * dx + dy * dy) || 1;
-    if (d < R) {
-      var f = Math.pow(1 - d / R, 2) * F * k;
-      p[0] += dx / d * f;
-      p[1] += dy / d * f;
-    }
-    return p;
-  }
-
-  function drawRope(time) {
-    var W = rope.clientWidth,
-      H = rope.clientHeight,
-      vert = window.innerWidth <= 700,
-      c = Math.min(Math.max(ropeS, 0), 1),
-      e = c * c * (3 - 2 * c) + (ropeS > 1 ? (ropeS - 1) * .9 : 0),
-      wob = reduce ? 0 : Math.min(Math.max(1 - c, 0), 1),
-      pk = reduce ? 0 : ptr.k * (.35 + .65 * wob),
-      N = vert ? 220 : ROPE_N,
-      d = '';
-    if (vert) snakeBuild(W, H);
-    for (var j = 0; j <= N; j++) {
-      var s = j / N,
-        a = tangle(s, W, H, time),
-        b = vert ? snakeAt(s) : straight(s, W, H),
-        p = [a[0] + (b[0] - a[0]) * e + Math.sin(time / 520 + s * 22) * 6 * wob,
-          a[1] + (b[1] - a[1]) * e + Math.cos(time / 610 + s * 19) * 6 * wob
-        ];
-      push(p, pk, 120, 46);
-      d += (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
-    }
-    ropeP.setAttribute('d', d);
-    ropeB.setAttribute('d', d);
-    ropeChips.forEach(function(c, i) {
-      var a = tangle(+c.dataset.t, W, H, time),
-        b = vert ? snakeChip(i, W) : straight((i + .5) / ropeChips.length, W, H),
-        w = c.offsetWidth,
-        hh = c.offsetHeight;
-      // posisi akhir: di atas/bawah tali (desktop) atau jadi manik di tali yang meliuk (HP)
-      if (!vert) b[1] += (i % 2 ? 30 : -30);
-      var ang = Math.sin(i * 12.9898) * 38 * (1 - e) + Math.sin(time / 900 + i * 1.7) * 9 * wob,
-        p = [a[0] + (b[0] - a[0]) * e + Math.sin(time / 700 + i) * 5 * wob,
-          a[1] + (b[1] - a[1]) * e + Math.cos(time / 800 + i * 2) * 5 * wob
-        ];
-      push(p, pk, 140, 34);
-      // di HP kata yang hanyut gak boleh keluar dari kotak tali (bikin scroll samping)
-      if (vert) p[0] = Math.min(Math.max(p[0], w / 2), W - w / 2);
-      if (i === 0) c.style.setProperty('--e', Math.min(Math.max(e, 0), 1).toFixed(2));
-      c.style.transform = 'translate(' + (p[0] - w / 2).toFixed(1) + 'px,' + (p[1] - hh / 2).toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
-    });
-  }
-
-  function ropeLoop(t) {
-    if (!ropeShow) {
-      ropeT = 0;
-      return;
-    }
-    var f = ropeT ? Math.min(t - ropeT, 40) / 16.7 : 1;
-    ropeT = t;
-    // pegas kurang teredam: tali melenting dikit pas sampai lurus
-    ropeV += (ropeE - ropeS) * .07 * f;
-    ropeV *= Math.pow(.72, f);
-    ropeS += ropeV * f;
-    ptr.k += ((ptr.on ? 1 : 0) - ptr.k) * Math.min(.12 * f, 1);
-    drawRope(t);
-    requestAnimationFrame(ropeLoop);
-  }
-  new IntersectionObserver(function(es) {
-    ropeShow = es[0].isIntersecting;
-    if (ropeShow && !reduce) requestAnimationFrame(ropeLoop);
-  }).observe(rope);
-
-  function ropeMove(e) {
-    var r = rope.getBoundingClientRect();
-    ptr.x = e.clientX - r.left;
-    ptr.y = e.clientY - r.top;
-    ptr.on = true;
-  }
-  rope.addEventListener('pointermove', ropeMove);
-  rope.addEventListener('pointerdown', ropeMove);
-  rope.addEventListener('pointerleave', function() {
-    ptr.on = false;
-  });
-  rope.addEventListener('pointercancel', function() {
-    ptr.on = false;
-  });
-
-  function updateRope() {
-    var r = rope.getBoundingClientRect(),
-      vh = window.innerHeight;
-    ropeE = reduce ? 1 : Math.min(Math.max((vh * .85 - r.top) / (vh * .5), 0), 1);
-    if (reduce) {
-      ropeS = 1;
-      drawRope(0);
-    }
-  }
 
   // priority interaktif: tap item -> naik ke atas, bar nyesuain urutan
   var prio = document.getElementById('prio'),
@@ -525,7 +322,6 @@
       neq.parentNode.style.removeProperty('--p');
     }
     pillVids.forEach(tryPlay);
-    updateRope();
     updateCal();
     // HP link-in-bio: isi layarnya ikut turun pelan pas HP-nya lewat layar
     if (!reduce) {
@@ -606,7 +402,7 @@
   // - link lain: sorotan di belakangnya; teks: kursornya jadi garis ketik
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     var LIFT = '.tool .ico, .talkgo, .cgrid a, .nav .cta, .btn, .calfull, .snd, .scard .tags span, #prio li, .cal .ev, .week span, .chip, .badge',
-      FLOAT = '.think3 li, .prioCard, .tbody, .mcard, .ncard, .ecard, .scard, .vslot, .fact, .imgal figure, .stat, .bignum .n, .pwin, .lbphone, .cookie, h1, h2, .quote blockquote, .talk',
+      FLOAT = '.think3 li, .prioCard, .tbody, .mcard, .ecard, .scard, .vslot, .fact, .imgal figure, .stat, .bignum .n, .pwin, .lbphone, .cookie, h1, h2, .quote blockquote, .talk',
       TEXT = 'p, h1, h2, h3, h4, li, blockquote, dt, dd, figcaption',
       cur = document.createElement('div'),
       px = -99, py = -99, cx = -99, cy = -99, cSize = '',

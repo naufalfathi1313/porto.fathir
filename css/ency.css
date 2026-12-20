@@ -77,7 +77,6 @@ h1,
 h2,
 .bignum .n,
 .stat .v,
-.ncard .v,
 .fact .v,
 .pcard h3,
 .scard h3,
@@ -1194,46 +1193,10 @@ h4 {
   margin-top: 22px
 }
 
-#result > .block:first-child,
 #pendidikan,
 #Experience > .block:first-child,
 .closing {
   background: #fff
-}
-
-/* angka hasil: gaya statistik referensi */
-.nums {
-  gap: 0
-}
-
-.ncard {
-  background: none;
-  box-shadow: none;
-  border-radius: 0;
-  border-left: 1px solid var(--line);
-  padding: 4px 24px 8px
-}
-
-.ncard .v {
-  font-size: clamp(64px, 7.4vw, 104px);
-  letter-spacing: 0;
-  color: var(--blue)
-}
-
-.ncard .l {
-  font-weight: 600;
-  color: var(--ink)
-}
-
-@media(max-width:900px) {
-  .nums {
-    row-gap: 28px
-  }
-
-  .ncard:nth-child(odd) {
-    border-left: 0;
-    padding-left: 0
-  }
 }
 
 /* karya (biru, kartu putih) */
@@ -2042,7 +2005,7 @@ h4 {
     grid-column: 1 / -1;
     grid-row: 1;
     justify-self: center;
-    width: min(280px, 70vw)
+    width: min(240px, 64vw)
   }
 
   .lbnotes {
@@ -2082,71 +2045,338 @@ h4 {
   }
 }
 
-/* ---------- kartu CCTV SPPG → BGN ---------- */
-/* tile biru: jalur koneksinya, CCTV → Ubuntu → BGN, panah mint */
-.fact.flow {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  container-type: inline-size
+
+/* link kecil dari timeline ke section topologi */
+.ti .tlink {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap
 }
 
-/* satu baris terus, ukuran huruf ngikutin lebar tile biar panahnya gak nyangkut sendirian */
-.fact.flow .path {
-  display: flex;
-  align-items: center;
-  gap: .24em;
-  white-space: nowrap;
-  font-size: clamp(24px, 11.5cqi, 52px)
+/* ---------- network build v2: jendela topologi (SVG) + spec sheet + cara maintenance ---------- */
+#netbuild {
+  background: var(--blue);
+  color: #fff
 }
 
-.fact.flow .path svg {
-  flex: none;
-  width: .62em;
-  height: .62em;
+#netbuild .head h2 {
+  color: #fff;
+  max-width: 13ch
+}
+
+#netbuild .head > .eyebrow {
   color: var(--accent)
 }
 
-.fact.flow .l {
-  font-size: 15px
+#netbuild .lead {
+  max-width: 46ch;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, .84)
 }
 
-/* Trusted by: nama SPPG polos, tanpa logo/plat, dipisah garis tipis dari isi kartu */
-.wcard .trusted {
-  grid-column: 1/-1;
-  border-top: 1px solid var(--line);
-  padding-top: 24px
+/* jendela gelap kayak layar monitoring, chrome-nya sama kayak jendela foto di hero */
+.netwin {
+  margin: 8px 0 0;
+  padding: 0 10px 10px;
+  border-radius: 28px;
+  background: var(--indigo2);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 40px 80px -40px rgba(0, 0, 0, .6)
 }
 
-.wcard .trusted ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  margin-top: 12px
+.netcanvas {
+  border-radius: 20px;
+  background: #0d0b2e;
+  padding: clamp(12px, 3vw, 36px)
 }
 
-.wcard .trusted li {
-  padding: 0;
+.netcanvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible
+}
+
+.topo-m {
+  display: none !important
+}
+
+.netcanvas .tn {
   font-family: var(--display);
-  font-size: clamp(22px, 2.4vw, 30px);
-  line-height: 1;
-  text-transform: uppercase;
+  fill: #fff
+}
+
+.netcanvas .pre {
+  fill: var(--lav)
+}
+
+.netcanvas .tk {
+  font-family: var(--label);
+  font-weight: 600;
+  font-size: 13px;
+  fill: rgba(255, 255, 255, .6)
+}
+
+.netcanvas .ts2 {
+  font-family: var(--label);
+  font-size: 13px;
+  fill: rgba(255, 255, 255, .72)
+}
+
+.netcanvas .node rect,
+.netcanvas .site rect {
+  fill: #191744;
+  stroke: rgba(255, 255, 255, .16);
+  stroke-width: 1
+}
+
+.netcanvas .bgn rect {
+  stroke: rgba(64, 255, 167, .55)
+}
+
+.netcanvas .cam {
+  color: var(--accent)
+}
+
+.netcanvas .on {
+  fill: var(--accent)
+}
+
+.netcanvas path.zt {
+  fill: none;
+  stroke: var(--lav2);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 6
+}
+
+.netcanvas path.ts {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4
+}
+
+/* coretan tangan: Caveat mint, kayak catetan teknisi di atas diagram */
+.netcanvas .hand text {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 25px;
+  fill: var(--accent)
+}
+
+.netcanvas .ar {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+/* sekali jalan pas kelihatan: jalur data ke-gambar, jalur maintenance & coretan muncul belakangan */
+.netwin path.dr {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.2s var(--ease) calc(.4s + var(--i) * .08s)
+}
+
+.netwin path.zt,
+.netwin .hand {
+  opacity: 0;
+  transition: opacity .8s var(--ease) 1.2s
+}
+
+.netwin.in path.dr {
+  stroke-dashoffset: 0
+}
+
+.netwin.in path.zt,
+.netwin.in .hand {
+  opacity: 1
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .netwin path.dr {
+    stroke-dashoffset: 0;
+    transition: none
+  }
+
+  .netwin path.zt,
+  .netwin .hand {
+    opacity: 1;
+    transition: none
+  }
+}
+
+/* spec sheet (putih) + cara maintenance (indigo) */
+.netgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px
+}
+
+.netspec {
+  margin: 0;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 32px;
+  background: #fff;
   color: var(--ink)
 }
 
-.wcard .trusted li::before {
+.netspec > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line)
+}
+
+.netspec > div:first-child {
+  border-top: 0;
+  padding-top: 0
+}
+
+.netspec > div:last-child {
+  padding-bottom: 0
+}
+
+.netspec dt {
+  font-family: var(--label);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--blue);
+  padding-top: 3px
+}
+
+.netspec dd {
+  margin: 0;
+  color: var(--ink2);
+  line-height: 1.5
+}
+
+.netspec dd b {
+  color: var(--ink);
+  font-weight: 600
+}
+
+.netops {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 32px;
+  background: var(--indigo)
+}
+
+.netops h3 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: #fff
+}
+
+.netops ol {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+  margin: 22px 0 0;
+  padding: 0
+}
+
+.netops li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start
+}
+
+.netops .n {
+  font-family: var(--display);
+  font-size: 36px;
+  line-height: .9;
+  color: var(--accent)
+}
+
+.netops p {
+  color: rgba(255, 255, 255, .8);
+  line-height: 1.5
+}
+
+.netops b {
+  color: #fff;
+  font-weight: 600
+}
+
+@media(max-width:900px) {
+  .netgrid {
+    grid-template-columns: 1fr
+  }
+}
+
+/* spec + cara maintenance dilipat, biar section-nya pendek; dibuka lewat pil putih */
+.netmore {
+  margin-top: 16px
+}
+
+.netmore summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--indigo);
+  font-size: 15px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  transition: transform .25s cubic-bezier(.32, .72, 0, 1)
+}
+
+.netmore summary::-webkit-details-marker {
   display: none
 }
 
-.wcard .trusted small {
-  font-size: inherit;
-  color: var(--ink3)
+.netmore summary:active {
+  transform: scale(.95)
 }
 
-/* HP: satu nama satu baris, biar kebaca kayak daftar, gak numpuk acak */
-@media(max-width:480px) {
-  .wcard .trusted ul {
-    flex-direction: column;
-    gap: 8px
+.netmore summary svg {
+  transition: transform .45s cubic-bezier(.32, .72, 0, 1)
+}
+
+.netmore[open] summary svg {
+  transform: rotate(180deg)
+}
+
+/* HP: topologi versi berdiri */
+@media(max-width:760px) {
+  .topo-d {
+    display: none !important
+  }
+
+  .topo-m {
+    display: block !important
+  }
+
+  .netcanvas .hand text {
+    font-size: 19px
+  }
+
+  .netcanvas .tk {
+    font-size: 12px
+  }
+
+  .netwin {
+    border-radius: 24px;
+    padding: 0 6px 6px
+  }
+
+  .netcanvas {
+    border-radius: 18px
+  }
+
+  .netspec > div {
+    grid-template-columns: 1fr;
+    gap: 4px
   }
 }

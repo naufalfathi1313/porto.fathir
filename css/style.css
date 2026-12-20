@@ -824,7 +824,7 @@ h3 {
 
 /* sticky pillars */
 .pillars {
-  height: 300vh
+  height: 200vh
 }
 
 .pillars .stick {
@@ -1099,25 +1099,6 @@ h3 {
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 8px
-}
-
-.k1 {
-  background: #2f5fe0
-}
-
-.k2 {
-  background: #e8b931;
-  color: #1d1d1f
-}
-
-.k3 {
-  background: #b45cf0;
-  color: #1d1d1f
-}
-
-.k4 {
-  background: #2fb344;
-  color: #1d1d1f
 }
 
 .note {
@@ -1586,50 +1567,6 @@ h3 {
   margin-top: 14px
 }
 
-.nums {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px
-}
-
-.ncard {
-  background: var(--card);
-  border-radius: var(--r);
-  padding: 28px;
-  box-shadow: 0 0 0 1px var(--line)
-}
-
-.ncard .v {
-  font-size: clamp(44px, 5vw, 64px);
-  font-weight: 700;
-  letter-spacing: -.05em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums
-}
-
-.ncard .l {
-  margin-top: 12px;
-  font-weight: 500
-}
-
-.ncard .s {
-  color: var(--ink3);
-  font-size: 14px;
-  margin-top: 4px
-}
-
-@media(max-width:900px) {
-  .nums {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-  }
-}
-
-@media(max-width:380px) {
-  .ncard {
-    padding: 20px
-  }
-}
-
 /* ---------- work ---------- */
 .work {
   display: grid;
@@ -1922,12 +1859,6 @@ h3 {
   }
 }
 
-@media(max-width:560px) {
-  .mini {
-    grid-template-columns: 1fr
-  }
-}
-
 /* ---------- timeline ---------- */
 .alt {
   background: var(--bg)
@@ -1935,12 +1866,6 @@ h3 {
 
 /* section terang: glow tipis, yang di sambungan dibelah dua (setengah di bawah section atas,
    setengah di atas section bawah) jadi kelihatan kayak satu glow yang nyambung */
-#result > .block:first-child {
-  background:
-    radial-gradient(42% 340px at 88% 8%, rgba(79, 91, 255, .13), transparent),
-    radial-gradient(36% 300px at 6% calc(100% - 320px), rgba(64, 255, 167, .16), transparent)
-}
-
 #karya {
   background: radial-gradient(48% 300px at 16% 100%, rgba(64, 255, 167, .18), transparent)
 }
@@ -2536,77 +2461,6 @@ h3 {
 }
 
 
-/* ---- Tali kusut -> lurus (weekly rhythm) ---- */
-.rope {
-  position: relative;
-  height: 280px;
-  margin: 0 0 8px;
-}
-
-.ropesvg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.ropesvg path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ropesvg .r0 {
-  stroke: rgba(0, 0, 0, .55);
-  stroke-width: 9;
-}
-
-.ropesvg .r1 {
-  stroke: var(--accent);
-  stroke-width: 5;
-}
-
-.rk {
-  position: absolute;
-  left: 0;
-  top: 0;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 8px 12px;
-  border-radius: 999px;
-  will-change: transform;
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .6);
-}
-
-.rk.main {
-  box-shadow: 0 0 0 calc(var(--e, 0) * 3px) var(--accent), 0 6px 14px -6px rgba(0, 0, 0, .6);
-}
-
-.rope-note {
-  color: var(--dark-ink2);
-  font-size: 15px;
-  margin: 0 0 32px;
-}
-
-.rope-note b {
-  color: var(--dark-ink);
-}
-
-@media(max-width:700px) {
-  .rope {
-    height: 400px;
-  }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .ropesvg .r1 {
-    stroke-dasharray: none;
-  }
-}
-
 /* ---- Priority interaktif ---- */
 .prio {
   list-style: none;
@@ -2749,7 +2603,7 @@ h3 {
   }
 
   .pbody .vslot {
-    width: min(100%, 260px);
+    width: min(100%, 200px);
     margin: 0 auto;
   }
 }
@@ -2789,9 +2643,35 @@ h3 {
   }
 }
 
+/* HP: kartunya digeser ke samping (kartu berikutnya ngintip), biar halamannya nggak panjang */
 @media(max-width:760px) {
-  .edu.three {
-    grid-template-columns: 1fr;
+  .edu.three,
+  .mini {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gut);
+    margin-left: calc(var(--gut) * -1);
+    margin-right: calc(var(--gut) * -1);
+    padding: 0 var(--gut) 4px;
+    scrollbar-width: none;
+  }
+
+  .edu.three::-webkit-scrollbar,
+  .mini::-webkit-scrollbar {
+    display: none;
+  }
+
+  .edu.three > .ecard:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .edu.three > .ecard,
+  .mini > .mcard {
+    scroll-snap-align: start;
   }
 }
 
